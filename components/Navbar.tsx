@@ -30,8 +30,8 @@ export default function Navbar() {
     {
       title: "About Us",
       links: [
-        { name: "Our Vision & Mission", href: "/the-mandate", desc: "The call of a radical intercessor network.", icon: Sparkles },
-        { name: "The Leadership Team", href: "/team", desc: "Servants leading global prayer armies.", icon: Flame },
+        { name: "Our Vision & Mission", href: "/vision-mission", desc: "The call of a radical intercessor network.", icon: Sparkles },
+        { name: "The Leadership Team", href: "/about", desc: "Servants leading global prayer armies.", icon: Flame },
       ],
     },
     {
