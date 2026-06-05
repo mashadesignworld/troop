@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import { ArrowDown, ShieldAlert, Compass, Zap } from "lucide-react";
 
-const fader = {
+// Added explicit Variants type declaration to prevent type inference conflicts
+const fader: Variants = {
   hidden: { opacity: 0, y: 30 },
   visible: { 
     opacity: 1, 
@@ -13,7 +14,6 @@ const fader = {
   }
 };
 
-// Defined foundations array to resolve mapping crash
 const insights = [
   {
     icon: <ShieldAlert className="w-5 h-5 text-emerald-400" />,
@@ -42,16 +42,15 @@ export default function AboutPastorLorna() {
       {/* SECTION 1: EDITORIAL HERO (Side-by-Side Profile Layout) */}
       <section className="relative min-h-[85vh] flex items-center px-6 md:px-12 lg:px-24 xl:px-32 py-20 lg:py-32 w-full border-b border-zinc-900 bg-[#0F0F11]">
         
-        {/* Soft, clean ambient backing (No dark masking needed) */}
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-emerald-500/[0.02] rounded-full filter blur-[100px] pointer-events-none" />
 
         <div className="w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
           
-          {/* LEFT SIDE: HEADER TYPOGRAPHY (Spans 7 Columns) */}
+          {/* LEFT SIDE: HEADER TYPOGRAPHY */}
           <motion.div 
+            variants={fader}
             initial="hidden"
             animate="visible"
-            variants={fader}
             className="lg:col-span-7 flex flex-col gap-6"
           >
             <div className="flex flex-col gap-3">
@@ -81,20 +80,17 @@ export default function AboutPastorLorna() {
             </div>
           </motion.div>
 
-          {/* RIGHT SIDE: PREMIUM PORTRAIT ARCHETYPE WITH SHADOW FRAME (Spans 5 Columns) */}
+          {/* RIGHT SIDE: PREMIUM PORTRAIT ARCHETYPE WITH SHADOW FRAME */}
           <motion.div 
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
             className="lg:col-span-5 flex justify-center lg:justify-end w-full"
           >
-            {/* The Floating Drop Shadow Frame Container */}
             <div className="relative w-full max-w-[360px] aspect-[4/5] group">
               
-              {/* 1. Behind-The-Image Shadow Box Overlay  */}
               <div className="absolute inset-0 bg-gradient-to-tr from-emerald-950/40 to-zinc-900/50 rounded-2xl translate-x-3 translate-y-3 border border-zinc-800/40 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform duration-700 ease-out z-0" />
               
-              {/* 2. Primary Image Frame */}
               <div className="relative w-full h-full rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl z-10 transition-transform duration-700 ease-out group-hover:scale-[1.005]">
                 <Image
                   src="/pastorlorna2.jpg" 
@@ -112,11 +108,10 @@ export default function AboutPastorLorna() {
         </div>
       </section>
 
-      {/* SECTION 2: THE MANDATE MANIFESTO (Split Content Framework) */}
+      {/* SECTION 2: THE MANDATE MANIFESTO */}
       <section className="w-full py-24 md:py-32 lg:py-40 border-b border-zinc-900">
         <div className="w-full mx-auto px-6 md:px-12 lg:px-24 xl:px-32 grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start">
           
-          {/* Left Sticky Header + Secondary Embedded Image */}
           <div className="lg:col-span-4 flex flex-col gap-10 lg:sticky lg:top-32">
             <div className="flex flex-col gap-4">
               <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-emerald-400">
@@ -127,7 +122,6 @@ export default function AboutPastorLorna() {
               </h2>
             </div>
 
-            {/* Embedded Secondary Image Layout Block (Brenda Keya Dropshadow Archetype Style) */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -135,10 +129,8 @@ export default function AboutPastorLorna() {
               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
               className="relative w-full aspect-[4/3] group mt-2"
             >
-              {/* Behind Image Shadow Box Overlay */}
               <div className="absolute inset-0 bg-gradient-to-tr from-[#131316] to-zinc-900/60 rounded-xl translate-x-2.5 translate-y-2.5 border border-zinc-800/40 group-hover:translate-x-1 group-hover:translate-y-1 transition-transform duration-500 z-0" />
               
-              {/* Image Frame Wrapper */}
               <div className="relative w-full h-full rounded-xl overflow-hidden border border-zinc-800/80 bg-zinc-900 shadow-xl z-10">
                 <Image
                   src="/pastorlorna6.jpg" 
@@ -150,7 +142,6 @@ export default function AboutPastorLorna() {
             </motion.div>
           </div>
 
-          {/* Right Heavy Narrative Column */}
           <div className="lg:col-span-8 flex flex-col gap-8 text-zinc-400 text-base md:text-lg font-normal leading-relaxed max-w-3xl lg:pt-14">
             <p className="text-white text-xl md:text-2xl font-light font-serif italic border-l-2 border-emerald-500 pl-6 my-4">
               &quot;Every grace that people show you has an expiry date... You cannot always hide behind &apos;the spirit is willing but the flesh is weak&apos; to make foolish decisions. There must come a time when the scale tips.&quot;
@@ -165,11 +156,10 @@ export default function AboutPastorLorna() {
         </div>
       </section>
 
-      {/* SECTION 3: THE PROPHETIC INSIGHT CARDS (The Pillars Matrix) */}
+      {/* SECTION 3: THE PROPHETIC INSIGHT CARDS */}
       <section className="w-full py-24 md:py-32 lg:py-40 bg-[#0E0E10]">
         <div className="w-full mx-auto px-6 md:px-12 lg:px-24 xl:px-32">
           
-          {/* Header */}
           <div className="flex flex-col gap-4 mb-16 max-w-xl">
             <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-emerald-400">
               02 / Teaching Foundations
@@ -182,7 +172,6 @@ export default function AboutPastorLorna() {
             </p>
           </div>
 
-          {/* Triple Luxury Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             {insights.map((card, idx) => (
               <motion.div
@@ -194,12 +183,10 @@ export default function AboutPastorLorna() {
                 className="group relative flex flex-col justify-between p-8 bg-[#131316] border border-zinc-900 rounded-2xl hover:border-emerald-500/30 hover:bg-[#16161A] transition-all duration-500 shadow-xl"
               >
                 <div className="flex flex-col gap-6">
-                  {/* Icon Wrapper */}
                   <div className="w-12 h-12 rounded-xl bg-zinc-950 flex items-center justify-center border border-zinc-800 group-hover:border-emerald-500/20 transition-colors">
                     {card.icon}
                   </div>
                   
-                  {/* Titles */}
                   <div className="flex flex-col gap-1">
                     <span className="text-[10px] font-bold tracking-widest uppercase text-zinc-500 group-hover:text-emerald-400 transition-colors">
                       {card.subtitle}
@@ -209,13 +196,11 @@ export default function AboutPastorLorna() {
                     </h3>
                   </div>
 
-                  {/* Body Description */}
                   <p className="text-zinc-400 text-sm font-normal leading-relaxed">
                     {card.description}
                   </p>
                 </div>
                 
-                {/* Decorative Accent Anchor Line */}
                 <div className="w-full h-[2px] bg-zinc-900 mt-8 group-hover:bg-emerald-500/40 transition-colors duration-500" />
               </motion.div>
             ))}
@@ -223,9 +208,8 @@ export default function AboutPastorLorna() {
         </div>
       </section>
 
-      {/* SECTION 4: THE CALL TO ALTAR (High Commitment Layout) */}
+      {/* SECTION 4: THE CALL TO ALTAR */}
       <section className="relative w-full py-24 md:py-32 lg:py-40 overflow-hidden border-t border-zinc-900">
-        {/* Soft atmospheric gradient glow panel */}
         <div className="absolute right-0 bottom-0 w-[500px] h-[500px] bg-emerald-500/5 rounded-full filter blur-[120px] pointer-events-none" />
         
         <div className="w-full mx-auto px-6 md:px-12 lg:px-24 xl:px-32 text-center flex flex-col items-center gap-8 max-w-4xl relative z-10">
