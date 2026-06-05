@@ -134,11 +134,7 @@ export default function Footer() {
         {/* LOWER BLOCK: MASSIVE TYPOGRAPHIC STATEMENTS & LEGALITIES */}
         <div className="mt-16 flex flex-col gap-12">
           
-          <div className="w-full select-none overflow-hidden pointer-events-none">
-            <h1 className="text-[12vw] font-light text-zinc-100 uppercase tracking-tighter leading-none block whitespace-nowrap translate-x-[-2%]">
-              The Troop prayer  Movement
-            </h1>
-          </div>
+       
 
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pt-4 text-xs font-medium text-zinc-400 border-t border-zinc-100">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">

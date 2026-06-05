@@ -17,9 +17,9 @@ const categories = [
 
 const mediaData = {
   articles: [
-    { title: "The Mechanics of Persistent Intercession", meta: "12 Min Read • Theology", desc: "A practical evaluation of historical continuous prayer models and their application in today's digital age.", img: "/hero1.jpg" },
-    { title: "Guarding the Altar: Dealing with Burnout", meta: "6 Min Read • Leadership", desc: "How leaders maintain baseline spiritual fire without hitting personal or emotional exhaustion.", img: "/hero1.jpg" },
-    { title: "The Power of a Consecrated Gathering", meta: "8 Min Read • Community", desc: "Why absolute spiritual alignment in localized prayer clusters completely transforms regional atmospheres.", img: "/hero1.jpg" },
+    { title: "Cultivating intimacy with the Holy Spirit", meta: " • Theology", desc: "Intimacy is not found in the noise, but in the deliberate positioning of a yielded heart. This space is carved out exclusively to help you slow down, tune out the external chaos, and cultivate a raw, unhurried communion with the person of the Holy Spirit.", img: "/book2.jpg" },
+    { title: "Navigating Seasons of Transition", meta: " • Theology Leadership", desc: "Transition is not a disruption of your purpose; it is the strategic recalibration of your path. We look past the fog of uncertainty to help you recognize the subtle invitations of God hidden within every ending and new beginning. ", img: "/book1.jpg" },
+    { title: "The Power of a Consecrated Gathering", meta: "8 Min Read • Community", desc: "When a community moves past casual attendance and steps into collective consecration, the atmosphere shifts from a routine service to a dwelling place for God. This is where individual devotion converges into corporate power, setting a catalyst for genuine spiritual breakthrough.", img: "/pastorlorna7.jpg" },
   ],
   music: [
     { title: "Unbroken Incense (Live Album)", meta: "12 Tracks • Live Worship", desc: "Captured live at our global gathering. Raw, continuous corporate intercession suites.", img: "/hero1.jpg" },
@@ -113,13 +113,13 @@ export default function MediaHub() {
                   className="group flex flex-col w-full cursor-pointer"
                 >
                   {/* CARD IMAGE CONTAINER */}
-                  <div className="relative w-full aspect-[16/10] bg-zinc-900 overflow-hidden mb-5">
+                  <div className="relative w-full aspect-[16/10] bg-zinc-900 overflow-hidden mb-5 rounded-lg border border-zinc-900">
                     <Image
                       src={item.img}
                       alt={item.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover opacity-60 grayscale transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0 group-hover:opacity-85"
+                      className="object-cover opacity-95 transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:opacity-100"
                     />
                   </div>
 
@@ -144,17 +144,17 @@ export default function MediaHub() {
               ))}
             </motion.div>
           </AnimatePresence>
+
+          {/* GLOBAL COLLECTIVE ARCHIVE BUTTON */}
           <div className="mt-20 pt-8 border-t border-zinc-900 flex justify-center sm:justify-start">
-          <Link href={`/media/${activeTab}`} className="w-full sm:w-auto">
-            <button className="w-full sm:w-auto text-[10px] font-black tracking-[0.25em] uppercase bg-emerald-500 text-white px-9 py-4.5 hover:bg-white hover:text-black transition-all duration-400 rounded-none shadow-md border border-emerald-500 hover:border-white whitespace-nowrap">
-              View All {activeTab}
-            </button>
-          </Link>
-        </div>
+            <Link href={`/media/${activeTab}`} className="w-full sm:w-auto">
+              <button className="w-full sm:w-auto text-[10px] font-black tracking-[0.25em] uppercase bg-emerald-500 text-white px-9 py-4.5 hover:bg-white hover:text-black transition-all duration-400 rounded-none shadow-md border border-emerald-500 hover:border-white whitespace-nowrap">
+                View All {activeTab}
+              </button>
+            </Link>
+          </div>
 
         </div>
-
-        {/* GLOBAL COLLECTIVE ARCHIVE BUTTON */}
         
       </div>
     </section>

@@ -22,7 +22,7 @@ export default function Navbar() {
 
   const primaryLinks = [
     { name: "The Mandate", href: "/mandate" },
-    { name: "Watch Live", href: "/watch-live" },
+    { name: "Friday Night Altar", href: "/livestream", isExternal: true },
     { name: "Prayer Hub", href: "/prayer-hub" },
   ];
 
@@ -38,7 +38,7 @@ export default function Navbar() {
       title: "Get Involved",
       links: [
         { name: "Prayer Clusters", href: "/prayer-hub", desc: "Join an active local or digital intercession troop.", icon: Flame },
-        { name: "Watch Gatherings Live", href: "/watch-live", desc: "Broadcast streams from our global network.", icon: Radio },
+        { name: "Friday Night Altar", href: "/livestream", desc: "Join our core weekly corporate watch live on Facebook.", icon: Radio, isExternal: true },
         { name: "Partner & Give", href: "/partner", desc: "Fuel the movement via strategic partnership.", icon: Heart },
       ],
     },
@@ -75,16 +75,29 @@ export default function Navbar() {
             <div className="hidden lg:flex items-center gap-1">
               {primaryLinks.map((item) => {
                 const isActive = pathname === item.href;
+                const isLiveLink = item.name === "Friday Night Altar";
+                
                 return (
                   <Link
                     key={item.name}
                     href={item.href}
-                    className={`text-[11px] font-semibold tracking-[0.2em] uppercase px-4 py-2 transition-all duration-300 ${
+                    target={item.isExternal ? "_blank" : undefined}
+                    rel={item.isExternal ? "noopener noreferrer" : undefined}
+                    className={`text-[11px] font-semibold tracking-[0.2em] uppercase px-4 py-2 transition-all duration-300 flex items-center gap-2 ${
                       isActive
                         ? "text-emerald-400 font-bold"
+                        : isLiveLink 
+                        ? "text-white hover:text-emerald-400" 
                         : "text-white/80 hover:text-white"
                     }`}
                   >
+                    {/* Glowing Live Dot Only For the Altar Link */}
+                    {isLiveLink && (
+                      <span className="relative flex h-1.5 w-1.5">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                      </span>
+                    )}
                     {item.name}
                   </Link>
                 );
@@ -156,10 +169,12 @@ export default function Navbar() {
                         <Link
                           key={link.name}
                           href={link.href}
+                          target={link.isExternal ? "_blank" : undefined}
+                          rel={link.isExternal ? "noopener noreferrer" : undefined}
                           onClick={() => setIsExploreOpen(false)}
                           className="group flex items-start gap-4 p-2.5 rounded-none hover:bg-white/[0.02] transition-all"
                         >
-                          <div className="mt-0.5 p-2 bg-white/[0.02] border border-white/[0.05] text-zinc-400 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                          <div className="mt-0.5 p-2 bg-white/[0.02] border border-white/[0.05] text-zinc-400 group-hover:bg-emerald-500 group-hover:text-white transition-colors flex-shrink-0">
                             <link.icon className="w-3.5 h-3.5" />
                           </div>
                           <div className="flex flex-col">

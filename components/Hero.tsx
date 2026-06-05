@@ -64,8 +64,7 @@ export default function Hero() {
             transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="text-sm md:text-base text-zinc-400 max-w-xl font-normal leading-relaxed tracking-wide"
           >
-            We are a collective network of intercessors set apart to build global prayer altars, contend for awakening in our cities, and live lives completely consumed by His presence.
-          </motion.p>
+We are a community of radical intercessors, intrepid worshippers, lovers of God and soul winners.          </motion.p>
 
           {/* MATTE REFINED BUTTON MATRIX */}
           <motion.div
@@ -77,7 +76,7 @@ export default function Hero() {
             {/* Primary Action Button */}
             <Link href="/prayer-hub" className="group">
               <button className="w-full sm:w-auto text-[11px] font-black tracking-[0.25em] uppercase bg-emerald-500 text-[#0B0B0C] px-8 py-5 rounded-none hover:bg-white hover:text-emerald-500 transition-all duration-400 flex items-center justify-center gap-3 shadow-2xl">
-                Find A Cluster
+               Join Us THis Sunday
                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
             </Link>
@@ -86,7 +85,7 @@ export default function Hero() {
             <Link href="/watch-live" className="group">
               <button className="w-full sm:w-auto text-[11px] font-black tracking-[0.25em] uppercase bg-white/[0.02] hover:bg-white/[0.08] text-white border border-white/[0.08] hover:border-white/[0.2] px-8 py-5 rounded-none transition-all duration-400 flex items-center justify-center gap-3">
                 <Play className="w-3 h-3 fill-white text-white translate-y-[-0.5px]" />
-                Watch Broadcasts
+                Latest Sermons
               </button>
             </Link>
           </motion.div>

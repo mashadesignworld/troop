@@ -3,7 +3,7 @@ import AboutCore from "@/components/AboutCore";
 import GatheringGrid from "@/components/GatheringGrid";
 import CurrentSeries from "@/components/CurrentSeries";
 import MediaHub from "@/components/MediaHub";
-import Footer from "@/components/Footer";
+ 
 
 export default function Home() {
   return (
@@ -13,7 +13,7 @@ export default function Home() {
    <GatheringGrid />
    <CurrentSeries />
    <MediaHub />
-   <Footer />
+  
    </>
   );
 }
